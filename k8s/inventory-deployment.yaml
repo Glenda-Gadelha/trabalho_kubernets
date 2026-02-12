@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inventory-service
+spec:
+  replicas: 2
+  template:
+    spec:
+      containers:
+      - name: inventory
+        image: loja-veloz/inventory:v1
+        env:
+        - name: RABBITMQ_URL
+          valueFrom:
+            [cite_start]configMapKeyRef: # Uso de ConfigMap 
+              name: app-config
+              key: rabbitmq-url

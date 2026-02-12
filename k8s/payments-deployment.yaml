@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payments-service
+spec:
+  replicas: 2
+  template:
+    spec:
+      containers:
+      - name: payments
+        image: loja-veloz/payments:v1
+        env:
+        - name: API_KEY_EXTERNA
+          valueFrom:
+            [cite_start]secretKeyRef: # Uso de Secrets para segurança 
+              name: payment-secrets
+              key: api-key

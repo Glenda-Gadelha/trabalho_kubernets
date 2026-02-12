@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-service
+spec:
+  [cite_start]replicas: 3 # Alta disponibilidade [cite: 7]
+  selector:
+    matchLabels:
+      app: orders
+  template:
+    metadata:
+      labels:
+        app: orders
+    spec:
+      containers:
+      - name: orders
+        image: loja-veloz/orders:v1
+        ports:
+        - containerPort: 3000
+        # Probes de saúde [cite: 109]
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+        [cite_start]resources: # Limites para HPA [cite: 32, 125]
+          requests:
+            cpu: "100m"
+          limits:
+            cpu: "250m"
